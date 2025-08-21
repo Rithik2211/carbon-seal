@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  avalanchego:
+    image: avaplatform/avalanchego:latest
+    container_name: carbonseal-avalanche
+    ports:
+      - "9650:9650"
+      - "9651:9651"
+    environment:
+      - AVALANCHE_NETWORK_ID=5  # Fuji testnet
+    volumes:
+      - avalanche_data:/root/.avalanchego
+    command: >
+      --network-id=5
+      --http-host=0.0.0.0
+      --http-port=9650
+      --staking-port=9651
+      --public-ip=127.0.0.1
+      --staking-tls-enabled=false
+      --api-keystore-enabled=true
+      --api-admin-enabled=true
+      --api-ipcs-enabled=true
+      --log-level=info
+    restart: unless-stopped
+
+  # Optional: Add a database service if not using Supabase
+  # postgres:
+  #   image: postgres:15
+  #   container_name: carbonseal-db
+  #   environment:
+  #     POSTGRES_DB: carbonseal
+  #     POSTGRES_USER: carbonseal
+  #     POSTGRES_PASSWORD: carbonseal123
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+volumes:
+  avalanche_data:
+  # postgres_data:
